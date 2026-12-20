@@ -90,11 +90,19 @@ export default function TechnicalDepartmentPage() {
     { key: "showFinalCtaSection", label: "Final CTA Section" },
   ], []);
 
+  const authorizedPersonDisplay = !settings.technicalAuthorizedPerson || settings.technicalAuthorizedPerson.trim().toLowerCase() === "charan"
+    ? "Mr. Charan. G R"
+    : settings.technicalAuthorizedPerson;
+
   const previewThemeClass = settings.selectedTheme === "festive"
     ? "border-amber-400/30 bg-amber-500/10"
     : settings.selectedTheme === "minimal"
       ? "border-slate-400/30 bg-slate-500/10"
-      : "border-gold/30 bg-gold/5";
+      : settings.selectedTheme === "daylight"
+        ? "border-sky-600/30 bg-sky-500/10"
+        : settings.selectedTheme === "system"
+          ? "border-cyan-600/30 bg-cyan-500/10"
+          : "border-gold/30 bg-gold/5";
 
   return (
     <div className="min-h-screen bg-background">
@@ -117,7 +125,7 @@ export default function TechnicalDepartmentPage() {
             <p className="text-center text-muted-foreground text-sm mb-6">Use the technical department credentials to continue.</p>
             <div className="mb-6 rounded-lg border border-gold/20 bg-gold/10 p-3 text-center">
               <p className="text-xs uppercase tracking-[0.25em] text-gold">Authorized Person</p>
-              <p className="font-semibold text-foreground">{settings.technicalAuthorizedPerson || "Mr. Charan. G R"}</p>
+              <p className="font-semibold text-foreground">{authorizedPersonDisplay}</p>
               <p className="text-xs text-muted-foreground">Developer • Techie</p>
             </div>
             <form onSubmit={handleLogin} className="space-y-4">
@@ -147,7 +155,7 @@ export default function TechnicalDepartmentPage() {
                   <p className="text-muted-foreground text-sm mt-2">Adjust homepage messaging and hide any section that should not appear on the live site.</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <span className="inline-flex items-center rounded-full border border-gold/20 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
-                      {settings.technicalAuthorizedPerson || "Charan"}
+                      {authorizedPersonDisplay}
                     </span>
                     <span className="inline-flex items-center rounded-full border border-border px-3 py-1 text-xs font-semibold text-muted-foreground">
                       Developer • Techie
@@ -185,7 +193,7 @@ export default function TechnicalDepartmentPage() {
                 <div className="space-y-4">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">Technical Authorized Person</label>
-                    <input value={settings.technicalAuthorizedPerson} onChange={(e) => setSettings((prev) => ({ ...prev, technicalAuthorizedPerson: e.target.value }))} className="w-full bg-navy-light/50 border border-border rounded px-3 py-2.5 text-foreground text-sm" />
+                    <input value={authorizedPersonDisplay} onChange={(e) => setSettings((prev) => ({ ...prev, technicalAuthorizedPerson: e.target.value }))} className="w-full bg-navy-light/50 border border-border rounded px-3 py-2.5 text-foreground text-sm" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1.5">Hero Badge</label>
@@ -264,11 +272,13 @@ export default function TechnicalDepartmentPage() {
                     <PaletteIcon size={15} />
                     <h3 className="font-semibold text-foreground">Theme Presets</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-3">Switch between premium, festive, or minimal visual styles.</p>
+                  <p className="text-sm text-muted-foreground mb-3">Switch between premium, festive, minimal, daylight, or system visual styles.</p>
                   <select value={settings.selectedTheme} onChange={(e) => setSettings((prev) => ({ ...prev, selectedTheme: e.target.value as typeof settings.selectedTheme }))} className="w-full bg-navy-light/50 border border-border rounded px-3 py-2 text-foreground text-sm">
                     <option value="premium">Premium</option>
                     <option value="festive">Festive</option>
                     <option value="minimal">Minimal</option>
+                    <option value="daylight">Day Light</option>
+                    <option value="system">System Default</option>
                   </select>
                 </div>
 

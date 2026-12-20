@@ -235,8 +235,8 @@ export default function AgreementPage() {
                 ["No. of Shares", "160 Shares"],
                 ["Per Share Value", "₹312.50"],
                 ["Minimum Term", "10 Years"],
-                ["Commission", "20% on Sale"],
-                ["Referral Commission", "25% of 20%"],
+                ["Commission", "10% on Sale"],
+                ["Referral Commission", "25% of 10%"],
                 ["Legal Registration Fee", "₹150 (Non-refundable)"],
               ].map(([k, v]) => (
                 <div key={k} className={`p-3 rounded border text-center ${k === "Legal Registration Fee" ? "border-gold/40 bg-gold/10" : "border-gold/15 bg-gold/5"}`}>
@@ -314,7 +314,7 @@ export default function AgreementPage() {
             <AlertTriangle size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
             <p className="text-amber-400/80 text-xs leading-relaxed">
               <strong className="text-amber-400">Risk Disclosure:</strong> This investment is made at the investor's own risk. 
-              The underlying company name shall remain undisclosed until withdrawal. No refund or cancellation is permitted before maturity. 
+              The underlying company name shall remain undisclosed until withdrawal. No refund or cancellation is permitted before the 2-year minimum withdrawal period. 
               Legal action may be pursued in case of fraud.
             </p>
           </div>

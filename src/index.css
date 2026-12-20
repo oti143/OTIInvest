@@ -27,6 +27,38 @@
     --radius: 0.5rem;
   }
 
+  :root[data-theme="daylight"] {
+    --background: 210 35% 96%;
+    --foreground: 220 35% 12%;
+    --card: 210 30% 92%;
+    --card-foreground: 220 35% 12%;
+    --popover: 210 30% 94%;
+    --popover-foreground: 220 35% 12%;
+    --secondary: 210 20% 88%;
+    --secondary-foreground: 220 25% 20%;
+    --muted: 210 20% 90%;
+    --muted-foreground: 220 12% 38%;
+    --border: 220 15% 78%;
+    --input: 210 20% 94%;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+      --background: 210 35% 96%;
+      --foreground: 220 35% 12%;
+      --card: 210 30% 92%;
+      --card-foreground: 220 35% 12%;
+      --popover: 210 30% 94%;
+      --popover-foreground: 220 35% 12%;
+      --secondary: 210 20% 88%;
+      --secondary-foreground: 220 25% 20%;
+      --muted: 210 20% 90%;
+      --muted-foreground: 220 12% 38%;
+      --border: 220 15% 78%;
+      --input: 210 20% 94%;
+    }
+  }
+
   * {
     @apply border-border;
   }

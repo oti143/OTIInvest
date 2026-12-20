@@ -25,6 +25,10 @@ export default function LandingPage() {
   const [siteSettings, setSiteSettings] = useState(getDefaultSiteSettings());
 
   useEffect(() => {
+    document.documentElement.dataset.theme = siteSettings.selectedTheme;
+  }, [siteSettings.selectedTheme]);
+
+  useEffect(() => {
     let isMounted = true;
 
     const syncSiteSettings = async () => {
@@ -242,7 +246,7 @@ export default function LandingPage() {
             { step: "01", title: "Apply", desc: "Fill in your personal, KYC, and nominee details to secure your seat." },
             { step: "02", title: "Invest", desc: "Transfer ₹50,000 and receive your allocation of 160 shares." },
             { step: "03", title: "Grow", desc: "Mr. Manoj manages your shares for a minimum period of 10 years." },
-            { step: "04", title: "Earn", desc: "On maturity, receive proceeds minus the agreed 20% commission." },
+            { step: "04", title: "Earn", desc: "After 2 years, withdraw or receive maturity proceeds minus the agreed 10% commission." },
           ].map((item) => (
             <div key={item.step} className="text-center group">
               <div className="w-14 h-14 mx-auto rounded-full border-2 border-gold/40 flex items-center justify-center mb-4 group-hover:bg-gold/10 transition-colors">
@@ -405,7 +409,7 @@ export default function LandingPage() {
             <p className="text-amber-400/80 text-xs leading-relaxed">
               <strong className="text-amber-400">Investment Risk Disclosure:</strong> This investment is made at the investor's own risk.
               The project does not disclose the name of the underlying share company.
-              The investment cannot be cancelled or withdrawn before the maturity period.
+              Withdrawal is available after completing 2 years of joining; cancellation is not permitted before this period.
               Please read all terms carefully before applying.
             </p>
           </div>

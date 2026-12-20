@@ -314,9 +314,9 @@ export default function ApplicationPage() {
                   <p className="text-gold text-xs font-semibold uppercase tracking-widest">Terms & Conditions Summary</p>
                   {[
                     "Legal Charges of Rs.150 are applicable for registering investment documents (non-refundable).",
-                    "The investment cannot be cancelled, withdrawn, or returned before maturity.",
+                    "Withdrawal is available after 2 years of joining; cancellation or return is not permitted before this period.",
                     "Mr. Manoj handles shares on your behalf as co-applicant.",
-                    "20% commission on total sale price upon maturity.",
+                    "10% commission on total sale price upon maturity or withdrawal.",
                     "25% of middleman's commission for referring a new investor.",
                     "The underlying share company name is not disclosed to prevent fraud.",
                     "Investment is at the investor's own risk.",

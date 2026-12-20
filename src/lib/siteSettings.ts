@@ -9,7 +9,7 @@ export interface SiteSettings {
   technicalAuthorizedPerson: string;
   showAnnouncementBanner: boolean;
   announcementBannerText: string;
-  selectedTheme: "premium" | "festive" | "minimal";
+  selectedTheme: "premium" | "festive" | "minimal" | "daylight" | "system";
   maintenanceMode: boolean;
   showCommissionSection: boolean;
   showMarketChartSection: boolean;
@@ -25,12 +25,20 @@ export interface SiteSettings {
 const STORAGE_KEY = "oti_technical_settings";
 const SETTINGS_TABLE = "site_settings";
 const SETTINGS_ID = "default";
+const DEFAULT_TECH_AUTHORIZED_PERSON = "Mr. Charan. G R";
 
 function mergeWithDefaults(partial?: Partial<SiteSettings> | null): SiteSettings {
-  return {
-    ...getDefaultSiteSettings(),
+  const defaults = getDefaultSiteSettings();
+  const merged = {
+    ...defaults,
     ...(partial || {}),
-  };
+  } as SiteSettings;
+
+  if (!merged.technicalAuthorizedPerson || merged.technicalAuthorizedPerson.trim().toLowerCase() === "charan") {
+    merged.technicalAuthorizedPerson = defaults.technicalAuthorizedPerson;
+  }
+
+  return merged;
 }
 
 export function getDefaultSiteSettings(): SiteSettings {
@@ -40,7 +48,7 @@ export function getDefaultSiteSettings(): SiteSettings {
     heroSubtitle: "A trusted long-term share investment plan designed for your future wealth. Managed by Co-Applicant Mr. Manoj.",
     heroPrimaryCta: "Apply Now",
     heroSecondaryCta: "View Plan Details",
-    technicalAuthorizedPerson: "Charan",
+    technicalAuthorizedPerson: DEFAULT_TECH_AUTHORIZED_PERSON,
     showAnnouncementBanner: false,
     announcementBannerText: "Welcome to OTI — new updates are now live.",
     selectedTheme: "premium",

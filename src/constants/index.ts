@@ -12,14 +12,14 @@ export const PLAN_STATS = [
 export const COMMISSION_STRUCTURE = [
   {
     role: "Share Owner",
-    rate: "20%",
+    rate: "10%",
     description: "Commission on total sale price upon maturity",
     color: "gold",
   },
   {
     role: "Referral Bonus",
     rate: "25%",
-    description: "25% of the middleman's 20% commission for bringing a referral",
+    description: "25% of the manager's 10% commission for bringing a referral",
     color: "blue",
   },
 ];
@@ -32,9 +32,9 @@ export const TERMS: TermsItem[] = [
   { id: 4, text: "Each application consists of ₹50,000 fixed value for the purchase of shares." },
   { id: 5, text: "The investment amount of ₹50,000 is used to purchase 160 shares, where each share value is ₹312.50." },
   { id: 6, text: "Mr. Manoj will invest the amount in shares on behalf of the applicant as co-applicant and share handler." },
-  { id: 7, text: "The Project cannot be cancelled, withdrawn, or returned in between. The investor must wait until the completion of the maturity period." },
-  { id: 8, text: "The share owner agrees to pay a commission of 20% of the total sale price upon maturity." },
-  { id: 9, text: "If the share owner provides a referral, he/she will receive a commission of 25% from the middleman's 20% commission value." },
+  { id: 7, text: "Withdrawal is available after completing 2 years of joining. The investment cannot be cancelled or returned before this minimum withdrawal period." },
+  { id: 8, text: "The share owner agrees to pay a commission of 10% of the total sale price upon maturity or withdrawal." },
+  { id: 9, text: "If the share owner provides a referral, he/she will receive 25% of the manager's 10% commission value." },
   { id: 10, text: "If the company shows a negative performance indicator during the investment period, the co-applicant will suggest and guide the investor to withdraw the amount during the term of the application period." },
   { id: 11, text: "The applicant voluntarily and unconditionally agrees to make this investment at their own risk and understanding." },
   { id: 12, text: "The shares are handled exclusively by the co-applicant Mr. Manoj on behalf of the investor." },

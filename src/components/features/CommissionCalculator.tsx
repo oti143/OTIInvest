@@ -9,8 +9,8 @@ export default function CommissionCalculator() {
     return isNaN(v) || v < 0 ? 0 : v;
   }, [salePrice]);
 
-  const commission = price * 0.20;
-  const investorEarnings = price * 0.80;
+  const commission = price * 0.10;
+  const investorEarnings = price * 0.90;
   const referralBonus = commission * 0.25;
   const coApplicantNet = commission - referralBonus;
 
@@ -21,35 +21,35 @@ export default function CommissionCalculator() {
     {
       label: "Your Earnings (Investor)",
       value: investorEarnings,
-      pct: "80%",
+      pct: "90%",
       color: "text-emerald-400",
       bg: "bg-emerald-500/10 border-emerald-500/25",
       bar: "bg-emerald-500",
-      barWidth: 80,
+      barWidth: 90,
       icon: IndianRupee,
       desc: "Your net proceeds after commission",
     },
     {
       label: "Co-Applicant Commission",
       value: coApplicantNet,
-      pct: "15%",
+      pct: "7.5%",
       color: "gold-text",
       bg: "bg-gold/10 border-gold/25",
       bar: "bg-gold",
-      barWidth: 15,
+      barWidth: 7.5,
       icon: TrendingUp,
-      desc: "20% commission, minus 5% referral payout",
+      desc: "10% commission, minus 2.5% referral payout",
     },
     {
       label: "Referral Bonus",
       value: referralBonus,
-      pct: "5%",
+      pct: "2.5%",
       color: "text-blue-400",
       bg: "bg-blue-500/10 border-blue-500/25",
       bar: "bg-blue-500",
-      barWidth: 5,
+      barWidth: 2.5,
       icon: Users,
-      desc: "25% of the 20% commission (if referred)",
+      desc: "25% of the 10% commission (if referred)",
     },
   ];
 
@@ -149,7 +149,7 @@ export default function CommissionCalculator() {
 
           {/* Note */}
           <div className="mt-6 p-3 rounded border border-border text-xs text-muted-foreground leading-relaxed">
-            <strong className="text-foreground">Note:</strong> The referral bonus of 25% is calculated from the 20% commission, equalling 5% of total sale price.
+            <strong className="text-foreground">Note:</strong> The referral bonus of 25% is calculated from the 10% commission, equalling 2.5% of total sale price.
             This is paid only when the investor has referred a new applicant. Actual returns depend on market performance and share value at time of withdrawal.
           </div>
 

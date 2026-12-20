@@ -114,7 +114,7 @@ export default function ThankYouPage() {
         <div className="navy-card rounded-xl p-5 border-gold/25 mb-8 text-left">
           <p className="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Referral Bonus</p>
           <p className="text-muted-foreground text-xs mb-4">
-            Share your unique referral link. When a friend applies using your link, you earn <strong className="text-gold">25% of the middleman's 20% commission</strong>.
+            Share your unique referral link. When a friend applies using your link, you earn <strong className="text-gold">25% of the manager's 10% commission</strong>.
           </p>
           <div className="flex gap-2 mb-3">
             <input
@@ -247,8 +247,8 @@ export default function ThankYouPage() {
                   ["Shares Allocated", "160 Shares"],
                   ["Per Share Value", "₹312.50"],
                   ["Minimum Term", "10 Years"],
-                  ["Commission on Sale", "20% of Total Sale Price"],
-                  ["Referral Bonus", "25% of 20% Commission"],
+                  ["Commission on Sale", "10% of Total Sale Price"],
+                  ["Referral Bonus", "25% of 10% Commission"],
                   ["Contract Start Date", formatDate(appData?.contractStart || "")],
                   ["Contract End Date", formatDate(appData?.contractEnd || "")],
                 ].map(([k, v]) => (
