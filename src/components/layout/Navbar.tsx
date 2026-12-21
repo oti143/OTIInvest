@@ -37,7 +37,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#060d1c]/80 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.28)]">
+    <nav className="navbar-shell fixed top-0 left-0 right-0 z-50 border-b border-white/10 backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.28)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
@@ -118,10 +118,10 @@ export default function Navbar() {
 
       {/* Mobile Side Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-76 z-50 sm:hidden flex flex-col transition-transform duration-300 ${
+        className={`mobile-drawer fixed top-0 right-0 h-[100dvh] w-[82vw] max-w-[320px] z-50 sm:hidden flex flex-col transition-transform duration-300 ${
           drawerOpen ? "translate-x-0" : "translate-x-full"
         }`}
-        style={{ background: "rgba(6, 13, 28, 0.84)", borderLeft: "1px solid rgba(255,255,255,0.12)", backdropFilter: "blur(24px)" }}
+        style={{ borderLeft: "1px solid rgba(201,168,76,0.28)" }}
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-gradient-to-r from-gold/15 via-white/5 to-transparent">

@@ -27,6 +27,22 @@
     --radius: 0.5rem;
   }
 
+  :root[data-theme="midnight-blue"] {
+    --background: 218 55% 7%;
+    --foreground: 42 70% 94%;
+    --card: 218 45% 11%;
+    --card-foreground: 42 70% 94%;
+    --popover: 218 45% 11%;
+    --popover-foreground: 42 70% 94%;
+    --primary: 43 74% 60%;
+    --secondary: 216 38% 16%;
+    --secondary-foreground: 42 55% 90%;
+    --muted: 216 35% 15%;
+    --muted-foreground: 215 18% 68%;
+    --border: 215 30% 24%;
+    --input: 216 38% 15%;
+  }
+
   :root[data-theme="daylight"] {
     --background: 210 35% 96%;
     --foreground: 220 35% 12%;
@@ -57,6 +73,33 @@
       --border: 220 15% 78%;
       --input: 210 20% 94%;
     }
+  }
+
+  :root[data-theme="premium"] {
+    --background: 220 30% 8%;
+    --foreground: 45 80% 92%;
+  }
+
+  :root[data-theme="premium"] .navbar-shell,
+  :root[data-theme="midnight-blue"] .navbar-shell {
+    background: rgba(5, 10, 22, 0.96);
+  }
+
+  :root[data-theme="daylight"] .navbar-shell {
+    background: rgba(250, 252, 255, 0.96);
+    border-bottom-color: rgba(201, 168, 76, 0.35);
+  }
+
+  :root[data-theme="daylight"] .mobile-drawer {
+    background: rgba(250, 252, 255, 0.98);
+  }
+
+  :root:not([data-theme="daylight"]) .mobile-drawer {
+    background: rgba(7, 14, 30, 0.98);
+  }
+
+  :root[data-theme="midnight-blue"] .mobile-drawer {
+    background: rgba(7, 18, 42, 0.98);
   }
 
   * {
@@ -91,8 +134,21 @@
     backdrop-filter: blur(8px);
   }
   .navy-card {
-    background: rgba(15, 22, 40, 0.8);
+    background: rgba(15, 22, 40, 0.92);
     border: 1px solid rgba(201, 168, 76, 0.25);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  :root[data-theme="daylight"] .navy-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(180, 137, 35, 0.28);
+    box-shadow: 0 18px 50px rgba(32, 48, 72, 0.10);
+  }
+
+  :root[data-theme="midnight-blue"] .navy-card {
+    background: rgba(10, 24, 52, 0.92);
+    border-color: rgba(201, 168, 76, 0.30);
   }
   .duration-350 {
     transition-duration: 350ms;

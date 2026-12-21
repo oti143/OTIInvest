@@ -9,7 +9,7 @@ export interface SiteSettings {
   technicalAuthorizedPerson: string;
   showAnnouncementBanner: boolean;
   announcementBannerText: string;
-  selectedTheme: "premium" | "festive" | "minimal" | "daylight" | "system";
+  selectedTheme: "premium" | "festive" | "minimal" | "daylight" | "system" | "midnight-blue";
   maintenanceMode: boolean;
   showCommissionSection: boolean;
   showMarketChartSection: boolean;

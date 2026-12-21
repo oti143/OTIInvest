@@ -13,7 +13,6 @@ import WhatsAppButton from "@/components/features/WhatsAppButton";
 import WelcomeModal from "@/components/features/WelcomeModal";
 import TermsModal from "@/components/features/TermsModal";
 import { PLAN_STATS, TERMS, COMMISSION_STRUCTURE } from "@/constants";
-import heroMoneyTree from "@/assets/hero-money-tree.png";
 
 const WHATSAPP_MSG = encodeURIComponent("Hi, I would Like to invest in the OTI, Can I get the details Regarding to this");
 
@@ -22,6 +21,7 @@ export default function LandingPage() {
   const [contactSent, setContactSent] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
+  const [activeTab, setActiveTab] = useState<"overview" | "commission" | "market" | "terms" | "contact">("overview");
   const [siteSettings, setSiteSettings] = useState(getDefaultSiteSettings());
 
   useEffect(() => {
@@ -76,24 +76,10 @@ export default function LandingPage() {
       )}
 
       {/* Hero Section */}
-      <section className={`relative min-h-screen flex items-center pt-16 overflow-hidden ${siteSettings.maintenanceMode ? "opacity-70" : ""}`}>
-        {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${heroMoneyTree})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy-dark/75 to-navy-dark/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+      <section className={`relative flex min-h-[72vh] items-center pt-16 overflow-hidden border-b border-border/60 ${siteSettings.maintenanceMode ? "opacity-70" : ""}`}>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(201,168,76,0.12),transparent_28%),linear-gradient(135deg,transparent_0%,rgba(201,168,76,0.04)_100%)]" />
 
-        {/* Decorative grid */}
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: "linear-gradient(rgba(201,168,76,1) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,1) 1px, transparent 1px)",
-            backgroundSize: "60px 60px"
-          }}
-        />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-24 w-full">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 w-full">
           {siteSettings.maintenanceMode && (
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-sm text-gold">
               <Sparkles size={14} />
@@ -119,26 +105,6 @@ export default function LandingPage() {
               {siteSettings.heroSubtitle}
             </p>
 
-            {/* Feature Pills */}
-            <div className="space-y-3 mb-8">
-              {[
-                { icon: Shield, label: "Secure", sub: "Your Future" },
-                { icon: TrendingUp, label: "Long-Term", sub: "Growth" },
-                { icon: Users, label: "Limited", sub: "Seats" },
-                { icon: Clock, label: "Legal", sub: "Agreement" },
-              ].map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded border border-gold/30 bg-gold/10 flex items-center justify-center flex-shrink-0">
-                    <Icon size={16} className="text-gold" />
-                  </div>
-                  <div>
-                    <p className="text-foreground font-semibold text-sm leading-tight">{label}</p>
-                    <p className="text-muted-foreground text-xs">{sub}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
             {/* Seat Counter - urgency element */}
             <SeatCounter />
 
@@ -160,30 +126,35 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Bottom Stats Bar */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <div className="bg-navy-dark/90 backdrop-blur-sm border-t border-gold/15">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 divide-x divide-border">
-              {[
-                { icon: Clock, label: "10+ Years", sub: "Year Horizon" },
-                { icon: Users, label: "6,000", sub: "Seats Only" },
-                { icon: Shield, label: "Legal", sub: "Agreement" },
-                { icon: TrendingUp, label: "Long-Term", sub: "Growth" },
-              ].map(({ icon: Icon, label, sub }) => (
-                <div key={sub} className="flex items-center gap-3 py-4 px-4 sm:px-6">
-                  <Icon size={18} className="text-gold flex-shrink-0" />
-                  <div>
-                    <p className="text-foreground font-bold text-sm">{label}</p>
-                    <p className="text-muted-foreground text-xs">{sub}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
+      <div className="sticky top-16 z-30 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-3 py-2 sm:justify-center" aria-label="Investment detail tabs">
+          {[
+            ["overview", "Overview"],
+            ["commission", "Commission"],
+            ["market", "Market & Community"],
+            ["terms", "Terms"],
+            ["contact", "Contact"],
+          ].map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key as typeof activeTab)}
+              className={`min-h-10 shrink-0 rounded-lg border px-3 py-2 text-sm font-semibold transition-all ${
+                activeTab === key
+                  ? "border-gold/50 bg-gold text-navy-dark shadow-md shadow-gold/15"
+                  : "border-border/70 bg-card/60 text-muted-foreground hover:border-gold/30 hover:text-foreground"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Stats Section */}
+      {activeTab === "overview" && (
       <section id="plan-details" className={`py-20 px-4 sm:px-6 max-w-6xl mx-auto ${siteSettings.selectedTheme === "festive" ? "bg-[radial-gradient(circle_at_top,_rgba(201,168,76,0.08),_transparent_60%)]" : ""}`}>
         <div className="text-center mb-12">
           <p className="text-gold uppercase tracking-widest text-xs font-semibold mb-3">Investment Overview</p>
@@ -196,8 +167,10 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* Commission Section */}
+      {activeTab === "commission" && (
       <section className={`py-16 px-4 sm:px-6 ${siteSettings.selectedTheme === "minimal" ? "bg-transparent" : "bg-navy-light/30"}`}>
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
@@ -233,8 +206,10 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* How It Works */}
+      {activeTab === "overview" && (
       <section className="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-gold uppercase tracking-widest text-xs font-semibold mb-3">Process</p>
@@ -258,14 +233,15 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+      )}
 
-      {siteSettings.showCommissionSection && <CommissionCalculator />}
+      {activeTab === "commission" && siteSettings.showCommissionSection && <CommissionCalculator />}
 
-      {siteSettings.showMarketChartSection && <LiveMarketChart />}
+      {activeTab === "market" && siteSettings.showMarketChartSection && <LiveMarketChart />}
 
-      {siteSettings.showCommunitySection && <CommunityPieChart />}
+      {activeTab === "market" && siteSettings.showCommunitySection && <CommunityPieChart />}
 
-      {siteSettings.showTermsSection && (
+      {activeTab === "terms" && siteSettings.showTermsSection && (
         <section className="py-16 px-4 sm:px-6 bg-navy-light/20">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
@@ -302,7 +278,7 @@ export default function LandingPage() {
         </section>
       )}
 
-      {siteSettings.showContactSection && (
+      {activeTab === "contact" && siteSettings.showContactSection && (
         <section id="contact" className="py-20 px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -402,7 +378,7 @@ export default function LandingPage() {
         </section>
       )}
 
-      {siteSettings.showDisclaimerSection && (
+      {activeTab === "overview" && siteSettings.showDisclaimerSection && (
         <section className="py-10 px-4 sm:px-6 max-w-4xl mx-auto">
           <div className="flex gap-3 p-4 rounded border border-amber-500/30 bg-amber-500/5">
             <AlertCircle size={18} className="text-amber-400 flex-shrink-0 mt-0.5" />
@@ -416,7 +392,7 @@ export default function LandingPage() {
         </section>
       )}
 
-      {siteSettings.showFinalCtaSection && (
+      {activeTab === "overview" && siteSettings.showFinalCtaSection && (
         <section className="py-16 px-4 sm:px-6 text-center">
           <div className="max-w-xl mx-auto navy-card rounded-xl p-10 border-gold/30">
             <h2 className="font-serif text-3xl font-bold gold-text mb-3">Secure Your Seat Today</h2>

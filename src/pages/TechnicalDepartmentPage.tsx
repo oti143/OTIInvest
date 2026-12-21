@@ -102,7 +102,9 @@ export default function TechnicalDepartmentPage() {
         ? "border-sky-600/30 bg-sky-500/10"
         : settings.selectedTheme === "system"
           ? "border-cyan-600/30 bg-cyan-500/10"
-          : "border-gold/30 bg-gold/5";
+          : settings.selectedTheme === "midnight-blue"
+            ? "border-blue-400/30 bg-blue-500/10"
+            : "border-gold/30 bg-gold/5";
 
   return (
     <div className="min-h-screen bg-background">
@@ -274,10 +276,11 @@ export default function TechnicalDepartmentPage() {
                   </div>
                   <p className="text-sm text-muted-foreground mb-3">Switch between premium, festive, minimal, daylight, or system visual styles.</p>
                   <select value={settings.selectedTheme} onChange={(e) => setSettings((prev) => ({ ...prev, selectedTheme: e.target.value as typeof settings.selectedTheme }))} className="w-full bg-navy-light/50 border border-border rounded px-3 py-2 text-foreground text-sm">
-                    <option value="premium">Premium</option>
-                    <option value="festive">Festive</option>
+                    <option value="premium">Night - Black & Gold</option>
+                    <option value="festive">Festive Gold</option>
                     <option value="minimal">Minimal</option>
-                    <option value="daylight">Day Light</option>
+                    <option value="daylight">Day Light - White & Gold</option>
+                    <option value="midnight-blue">Night - Blue & Gold</option>
                     <option value="system">System Default</option>
                   </select>
                 </div>
